@@ -1,0 +1,21 @@
+defaults:
+  - model: lcnn
+  - metrics: asvspoof
+  - datasets: asvspoof_eval
+  - dataloader: asvspoof
+  - transforms: none
+  - _self_
+
+data_root: "PATH_TO_LA_ROOT"
+
+inferencer:
+  device_tensors: ["data_object", "labels"]
+  device: auto
+  save_path: "eval_predictions"
+  seed: 1
+  # Checkpoint that produced the reported 7.94% EER. Point this at
+  # saved/<your_run_name>/model_best.pth when evaluating your own run.
+  from_pretrained: "saved/lcnn-gpu-3/model_best.pth"
+  # The assignment requires the submission to be named after the university
+  # login (written under <ROOT>/data/saved/<save_path>/eval/<submission_path>).
+  submission_path: "galitvinenko.csv"
