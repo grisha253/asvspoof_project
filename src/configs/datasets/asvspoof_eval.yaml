@@ -1,0 +1,9 @@
+# Eval-only partition, used exclusively by inference.py to produce the
+# submission CSV (never touched during training/model selection).
+# protocol_path is relative -> resolves against the project root, where the
+# provided ASVspoof2019.LA.cm.eval.trl.txt already lives.
+eval:
+  _target_: src.datasets.ASVspoofDataset
+  protocol_path: "ASVspoof2019.LA.cm.eval.trl.txt"
+  data_dir: ${data_root}/ASVspoof2019_LA_eval
+  flac_subdir: "flac"

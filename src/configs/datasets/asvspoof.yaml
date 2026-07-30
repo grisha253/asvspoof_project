@@ -1,0 +1,13 @@
+# Train + dev partitions for training. `data_root` is defined in the main
+# experiment config (src/configs/lcnn.yaml) -- point it at wherever the
+# ASVspoof2019 LA dataset is mounted (e.g. Kaggle input).
+train:
+  _target_: src.datasets.ASVspoofDataset
+  protocol_path: ${data_root}/ASVspoof2019_LA_cm_protocols/ASVspoof2019.LA.cm.train.trn.txt
+  data_dir: ${data_root}/ASVspoof2019_LA_train
+  flac_subdir: "flac"
+dev:
+  _target_: src.datasets.ASVspoofDataset
+  protocol_path: ${data_root}/ASVspoof2019_LA_cm_protocols/ASVspoof2019.LA.cm.dev.trl.txt
+  data_dir: ${data_root}/ASVspoof2019_LA_dev
+  flac_subdir: "flac"
