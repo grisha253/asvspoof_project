@@ -1,0 +1,16 @@
+device: auto
+# EER (the graded metric) is computed once per evaluation epoch inside
+# src/trainer/trainer.py, since it needs the whole partition's scores at
+# once and cannot be averaged batch-by-batch like the metrics below.
+train:
+  - _target_: src.metrics.ExampleMetric
+    metric:
+      _target_: torchmetrics.classification.BinaryAccuracy
+    device: ${metrics.device}
+    name: "Accuracy"
+inference:
+  - _target_: src.metrics.ExampleMetric
+    metric:
+      _target_: torchmetrics.classification.BinaryAccuracy
+    device: ${metrics.device}
+    name: "Accuracy"
