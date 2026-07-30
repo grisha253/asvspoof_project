@@ -1,0 +1,10 @@
+_target_: src.logger.WandBWriter
+project_name: "asvspoof2019-lcnn"
+entity: null
+# Checkpoints go to saved/<run_name>/, and training refuses to start if that
+# directory already exists, so give every run its own name.
+run_name: "lcnn"
+mode: "online"
+loss_names: ["loss"]
+log_checkpoints: False
+id_length: 8

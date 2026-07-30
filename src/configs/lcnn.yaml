@@ -1,0 +1,53 @@
+defaults:
+  - model: lcnn
+  - writer: wandb_asvspoof
+  - metrics: asvspoof
+  - datasets: asvspoof
+  - dataloader: asvspoof
+  - transforms: none
+  - _self_
+
+# Root of the mounted ASVspoof2019 LA dataset. On Kaggle, attach the
+# "awsaf49/asvpoof-2019-dataset" dataset and check the exact nesting with
+# `!find /kaggle/input/asvpoof-2019-dataset -maxdepth 3` before running --
+# Kaggle mirrors sometimes double-nest the LA/ folder.
+data_root: "PATH_TO_LA_ROOT"
+
+optimizer:
+  _target_: torch.optim.Adam
+  lr: 3e-4
+  betas: [0.9, 0.999]
+  eps: 1e-8
+
+lr_scheduler:
+  _target_: torch.optim.lr_scheduler.StepLR
+  # halve the LR every 10 epochs (Wang & Yamagishi, arXiv:2103.11326).
+  # step() is called every iteration, so step_size = 10 * epoch_len.
+  # Keep this in sync with trainer.epoch_len below.
+  step_size: 15860
+  gamma: 0.5
+
+loss_function:
+  _target_: src.loss.CrossEntropyLoss
+  # [spoof, bonafide] inverse class-frequency weights -- ASVspoof2019 LA
+  # train is ~2580 bonafide / 22800 spoof (~1:8.8). Recompute from the
+  # actual attached protocol file if these counts differ.
+  class_weights: [1.0, 8.84]
+
+trainer:
+  log_step: 50
+  n_epochs: 6
+  # One pass over the 25 380 train utterances at dataloader.batch_size=16,
+  # rounded down: 1586 * 16 = 25 376, so the last four are dropped.
+  # Recompute as 25380 // batch_size if you change the batch size, and keep
+  # lr_scheduler.step_size at 10 * epoch_len.
+  epoch_len: 1586
+  device_tensors: ["data_object", "labels"]
+  resume_from: null
+  device: auto
+  override: False
+  monitor: "min dev_EER"
+  save_period: 5
+  early_stop: 15
+  save_dir: "saved"
+  seed: 1
