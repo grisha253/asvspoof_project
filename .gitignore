@@ -1,0 +1,30 @@
+# Dataset (download separately, see README)
+data/
+
+# Training artifacts
+saved/
+outputs/
+wandb/
+
+# Model checkpoints
+*.pth
+
+# Local backups / scratch
+*.bak
+*.kaggle-partial
+galitvinenko_eer*.csv
+grades.csv
+students_solutions/
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+project_env/
+.venv/
+venv/
+
+# Credentials -- never commit
+.netrc
+_netrc
+*.key

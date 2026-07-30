@@ -1,0 +1,39 @@
+# calculate_eer.py and grading.py are provided by the course and are kept
+# byte-for-byte as handed out, so no hook may reformat them.
+exclude: ^(calculate_eer|grading)\.py$
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: check-added-large-files
+        # The eval protocol shipped with the assignment is 2.3 MB, well over the
+        # 500 kB default. Checkpoints stay out of the repo through .gitignore.
+        args: ["--maxkb=2500"]
+      - id: check-symlinks
+      - id: destroyed-symlinks
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: check-case-conflict
+  - repo: https://github.com/python/black
+    rev: 23.11.0
+    hooks:
+      - id: black
+        language_version: python3
+  - repo: https://github.com/pycqa/isort
+    rev: 5.12.0
+    hooks:
+      - id: isort
+        # wandb is declared explicitly: the training artifacts live in a local
+        # wandb/ directory, and without this isort takes the package for a
+        # first-party module and sorts it into the wrong section.
+        args: [ "--profile", "black", "--filter-files", "-o", "wandb" ]
+  - repo: https://github.com/PyCQA/flake8
+    rev: 6.0.0
+    hooks:
+      - id: flake8
